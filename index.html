@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teazzie Fashion</title>
+  <meta name="description" content="Teazzie Fashion — Elevate Your Style">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">T</div>
+        <div><strong>Teazzie</strong><span>Fashion</span></div>
+      </div>
+      <button class="new-btn" id="newBtn">＋ New Arrivals</button>
+      <nav>
+        <button class="nav-item active" data-cat="All">All Products</button>
+        <button class="nav-item" data-cat="Clothing">Clothing</button>
+        <button class="nav-item" data-cat="Dresses">Dresses</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="mini-note">Elevate Your Style</div>
+        <button class="edit-btn" id="editBtn">⚙ Edit Catalog</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn">☰</button>
+        <div class="crumb">Teazzie Fashion <span>/</span> <b id="currentCat">All Products</b></div>
+        <div class="top-actions">
+          <button class="icon-btn" id="searchBtn" aria-label="Cari">⌕</button>
+          <button class="cart-btn" id="cartBtn">Bag <span id="cartCount">0</span></button>
+        </div>
+      </header>
+
+      <section class="hero">
+        <img src="assets/banner.jpg" alt="Teazzie Fashion">
+        <div class="hero-overlay">
+          <div class="eyebrow">TEAZZIE FASHION</div>
+          <h1>Elevate<br>Your Style</h1>
+          <button class="gold-btn" id="shopBtn">Shop Collection</button>
+        </div>
+      </section>
+
+      <section class="content" id="catalog">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">CURATED FOR YOU</div>
+            <h2 id="sectionTitle">All Products</h2>
+          </div>
+          <div class="count" id="count"></div>
+        </div>
+        <div class="product-grid" id="grid"></div>
+      </section>
+
+      <footer>
+        <div><strong>Teazzie Fashion</strong><br><span>Elevate Your Style</span></div>
+        <div>© 2026 Teazzie Fashion</div>
+      </footer>
+    </main>
+  </div>
+
+  <div class="modal hidden" id="productModal">
+    <div class="modal-card">
+      <button class="close" data-close>×</button>
+      <img id="modalImg" src="" alt="">
+      <div class="modal-info">
+        <div class="eyebrow" id="modalCat"></div>
+        <h3 id="modalName"></h3>
+        <div class="modal-price" id="modalPrice"></div>
+        <p id="modalDesc"></p>
+        <button class="gold-btn wide" id="addBtn">Add to Bag</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="cartModal">
+    <div class="cart-card">
+      <button class="close" data-close>×</button>
+      <div class="eyebrow">YOUR BAG</div>
+      <h3>Shopping Bag</h3>
+      <div id="cartItems"></div>
+      <button class="gold-btn wide" id="checkoutBtn">Order via WhatsApp</button>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="editModal">
+    <div class="edit-card">
+      <button class="close" data-close>×</button>
+      <div class="eyebrow">CATALOG EDITOR</div>
+      <h3>Edit Website</h3>
+      <p class="small">Edit the store name, WhatsApp number, and product catalog. Changes are saved in this browser.</p>
+      <label>Store tagline<input id="taglineInput" value="Elevate Your Style"></label>
+      <label>WhatsApp number<input id="waInput" placeholder="628xxxxxxxxxx"></label>
+      <label>Instagram<input id="igInput" placeholder="@teazziefashion"></label>
+      <button class="gold-btn wide" id="saveSettings">Save Changes</button>
+      <p class="small muted">For permanent edits that every visitor sees, edit <b>products.js</b> and upload the updated files again.</p>
+    </div>
+  </div>
+
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
