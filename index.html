@@ -15,13 +15,9 @@
         <div><strong>Teazzie</strong><span>Fashion</span></div>
       </div>
       <button class="new-btn" id="newBtn">＋ New Arrivals</button>
-      <nav>
-        <button class="nav-item active" data-cat="All">All Products</button>
-        <button class="nav-item" data-cat="Clothing">Clothing</button>
-        <button class="nav-item" data-cat="Dresses">Dresses</button>
-      </nav>
+      <nav id="categoryNav"></nav>
       <div class="sidebar-bottom">
-        <div class="mini-note">Elevate Your Style</div>
+        <div class="mini-note" id="sidebarTagline">Elevate Your Style</div>
         <button class="edit-btn" id="editBtn">⚙ Edit Catalog</button>
       </div>
     </aside>
@@ -40,7 +36,7 @@
         <img src="assets/banner.jpg" alt="Teazzie Fashion">
         <div class="hero-overlay">
           <div class="eyebrow">TEAZZIE FASHION</div>
-          <h1>Elevate<br>Your Style</h1>
+          <h1 id="heroTagline">Elevate<br>Your Style</h1>
           <button class="gold-btn" id="shopBtn">Shop Collection</button>
         </div>
       </section>
@@ -57,12 +53,13 @@
       </section>
 
       <footer>
-        <div><strong>Teazzie Fashion</strong><br><span>Elevate Your Style</span></div>
+        <div><strong>Teazzie Fashion</strong><br><span id="footerTagline">Elevate Your Style</span></div>
         <div>© 2026 Teazzie Fashion</div>
       </footer>
     </main>
   </div>
 
+  <!-- Product detail -->
   <div class="modal hidden" id="productModal">
     <div class="modal-card">
       <button class="close" data-close>×</button>
@@ -71,12 +68,18 @@
         <div class="eyebrow" id="modalCat"></div>
         <h3 id="modalName"></h3>
         <div class="modal-price" id="modalPrice"></div>
+        <div class="stock-line" id="modalStock"></div>
         <p id="modalDesc"></p>
+        <div id="variantBox"></div>
+        <label class="qty-label">Jumlah
+          <input id="qtyInput" type="number" min="1" value="1">
+        </label>
         <button class="gold-btn wide" id="addBtn">Add to Bag</button>
       </div>
     </div>
   </div>
 
+  <!-- Shopping bag -->
   <div class="modal hidden" id="cartModal">
     <div class="cart-card">
       <button class="close" data-close>×</button>
@@ -87,17 +90,88 @@
     </div>
   </div>
 
+  <!-- Catalog admin -->
   <div class="modal hidden" id="editModal">
-    <div class="edit-card">
+    <div class="admin-card">
       <button class="close" data-close>×</button>
-      <div class="eyebrow">CATALOG EDITOR</div>
-      <h3>Edit Website</h3>
-      <p class="small">Edit the store name, WhatsApp number, and product catalog. Changes are saved in this browser.</p>
-      <label>Store tagline<input id="taglineInput" value="Elevate Your Style"></label>
-      <label>WhatsApp number<input id="waInput" placeholder="628xxxxxxxxxx"></label>
-      <label>Instagram<input id="igInput" placeholder="@teazziefashion"></label>
-      <button class="gold-btn wide" id="saveSettings">Save Changes</button>
-      <p class="small muted">For permanent edits that every visitor sees, edit <b>products.js</b> and upload the updated files again.</p>
+      <div class="admin-head">
+        <div>
+          <div class="eyebrow">CATALOG EDITOR</div>
+          <h3>Kelola Katalog</h3>
+          <p class="small">Tambah, edit, hapus produk, harga, stok, varian tipe/ukuran, warna, dan deskripsi.</p>
+        </div>
+        <button class="gold-btn" id="addProductBtn">＋ Tambah Produk</button>
+      </div>
+
+      <div class="settings-strip">
+        <label>Tagline toko
+          <input id="taglineInput" value="Elevate Your Style">
+        </label>
+        <label>WhatsApp
+          <input id="waInput" placeholder="628xxxxxxxxxx">
+        </label>
+        <label>Instagram
+          <input id="igInput" placeholder="@teazziefashion">
+        </label>
+        <button class="gold-btn settings-save" id="saveSettings">Simpan Pengaturan</button>
+      </div>
+
+      <div class="admin-toolbar">
+        <input id="adminSearch" placeholder="Cari produk...">
+        <span class="small" id="adminCount"></span>
+      </div>
+      <div id="adminProducts" class="admin-products"></div>
+
+      <div class="admin-footer">
+        <button class="outline-btn" id="resetCatalogBtn">Reset ke katalog awal</button>
+        <span class="small muted">Perubahan tersimpan di browser ini.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product editor -->
+  <div class="modal hidden" id="productEditorModal">
+    <div class="editor-card">
+      <button class="close" data-close>×</button>
+      <div class="eyebrow" id="editorEyebrow">PRODUCT EDITOR</div>
+      <h3 id="editorTitle">Tambah Produk</h3>
+      <div class="form-grid">
+        <label>Nama produk *
+          <input id="pName" required>
+        </label>
+        <label>Kategori *
+          <select id="pCategory">
+            <option value="Dresses">Dresses</option>
+            <option value="Clothing">Clothing</option>
+            <option value="Accessories">Accessories</option>
+            <option value="Other">Other</option>
+          </select>
+        </label>
+        <label>Harga (Rp) *
+          <input id="pPrice" type="number" min="0" step="1000">
+        </label>
+        <label>Stok *
+          <input id="pStock" type="number" min="0" step="1">
+        </label>
+        <label class="full">Link gambar produk
+          <input id="pImage" placeholder="https://... atau assets/nama-file.jpg">
+        </label>
+        <label class="full">Deskripsi
+          <textarea id="pDescription" rows="4" placeholder="Tulis deskripsi produk..."></textarea>
+        </label>
+        <label class="full">Tipe / Ukuran
+          <input id="pTypes" placeholder="Contoh: S, M, L, XL atau Gamis, Set Hijab">
+          <span class="hint">Pisahkan dengan koma.</span>
+        </label>
+        <label class="full">Warna
+          <input id="pColors" placeholder="Contoh: Hitam, Maroon, Navy">
+          <span class="hint">Pisahkan dengan koma.</span>
+        </label>
+      </div>
+      <div class="editor-actions">
+        <button class="outline-btn" data-close>Batal</button>
+        <button class="gold-btn" id="saveProductBtn">Simpan Produk</button>
+      </div>
     </div>
   </div>
 
